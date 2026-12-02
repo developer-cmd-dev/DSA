@@ -1,26 +1,26 @@
 package Arrays.Medium;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class LeadersInArray {
     static void main() {
-    int[] nums = {1,2,5,3,1,2};
+    int[] nums = {-3,4,5,1,-4,-5};
+    int n = nums.length;
 
         List<Integer> result = new ArrayList<>();
+        result.add(nums[n-1]);
+        int prevMax = nums[n-1];
 
-        int i=0,j=i+1,n=nums.length;
-
-        while(i<n && j<n){
-            if(nums[i]>nums[j]){
+        for(int i=n-2;i>=0;i--){
+            if(nums[i]>prevMax){
                 result.add(nums[i]);
+                prevMax=nums[i];
             }
-            i++;
-            j++;
-
         }
 
-        result.add(nums[n-1]);
+        Collections.reverse(result);
 
         System.out.println(result);
 
